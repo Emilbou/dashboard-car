@@ -1,0 +1,16 @@
+.Header-Clock_Container {
+  display: flex;
+  gap: var(--spacing-sm);
+
+  .Header-Clock_Clock {
+    width: 24px;
+    height: 24px;
+    fill: var(--dark);
+  }
+
+  .Header-Clock_Display {
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+    color: var(--dark);
+  }
+}
