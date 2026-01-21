@@ -1,11 +1,36 @@
 .Header-Clock_Container {
   display: flex;
   gap: var(--spacing-sm);
+  align-items: center;
 
   .Header-Clock_Clock {
-    width: 24px;
-    height: 24px;
-    fill: var(--dark);
+    width: 20px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: var(--border-width-md) solid var(--dark);
+    position: relative;
+
+    .Header-Clock_HourHand {
+      position: absolute;
+      bottom: 50%;
+      left: calc(50% - 0.5px);
+      width: 1px;
+      height: 35%;
+      background-color: var(--dark);
+      transform-origin: bottom center;
+      border-radius: 1px;
+    }
+    .Header-Clock_MinuteHand {
+      position: absolute;
+      bottom: 50%;
+      left: calc(50% - 0.5px);
+      width: 1px;
+      height: 40%;
+      background-color: var(--dark);
+      transform-origin: bottom center;
+      transition: transform 0.5s ease-in-out;
+      border-radius: 1px;
+    }
   }
 
   .Header-Clock_Display {

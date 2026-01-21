@@ -16,9 +16,20 @@ const Clock$ = component$(() => {
   return (
     <div class="Header-Clock_Container">
       <div class="Header-Clock_Clock">
-        {date.value.getHours()}:{date.value.getMinutes()}
+        <div
+          class="Header-Clock_HourHand"
+          style={{
+            transform: `rotate(${(date.value.getHours() % 12) * 30}deg)`,
+          }}
+        ></div>
+        <div
+          class="Header-Clock_MinuteHand"
+          style={{ transform: `rotate(${date.value.getMinutes() * 6}deg)` }}
+        ></div>
       </div>
-      <div class="Header-Clock_Display"></div>
+      <div class="Header-Clock_Display">
+        {date.value.getHours()}:{date.value.getMinutes().toString().padStart(2, "0")}
+      </div>
     </div>
   );
 });
