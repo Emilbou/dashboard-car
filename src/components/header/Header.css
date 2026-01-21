@@ -1,0 +1,10 @@
+@import url(../variables.css);
+
+header {
+  background-color: var(--background);
+  color: var(--dark);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
