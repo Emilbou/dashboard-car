@@ -1,6 +1,38 @@
-.SidePanel{
-    height: 100%;
-    background-color: var(--background);
-    border-radius: var(--border-radius);
-    font-family: var(--font-family);
+.SidePanel {
+  height: 100%;
+  background-color: var(--light);
+  border-radius: var(--border-radius);
+  width: 250px;
+
+  .SidePanel-Nav {
+padding: var(--spacing-md);
+
+    .SidePanel-Nav_List {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      gap: var(--spacing-sm);
+
+      .SidePanel-Nav_List_Item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        font-size: var(--font-size-lg);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: var(--spacing-sm);
+
+        &:hover {
+          background-color: var(--background);
+          border-radius: var(--border-radius);
+        }
+
+        .SidePanel-Nav_List_Item-Text {
+          font-family: var(--font-family);
+          font-size: var(--font-size-lg);
+          font-weight: 500;
+        }
+      }
+    }
+  }
 }

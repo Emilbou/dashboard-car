@@ -30,12 +30,12 @@ const SidePanel$ = component$(() => {
 
   return (
     <div class="SidePanel">
-      <nav>
-        <ul>
+      <nav class="SidePanel-Nav">
+        <ul class="SidePanel-Nav_List">
           {nav.map((item, index) => (
-            <li key={index}>
-              <Icon name={item.icon} alt={item.title} />
-              <span>{item.title}</span>
+            <li key={index} class="SidePanel-Nav_List_Item">
+              <Icon name={item.icon} alt={item.title} size={35} />
+              <span class="SidePanel-Nav_List_Item-Text">{item.title}</span>
             </li>
           ))}
         </ul>
