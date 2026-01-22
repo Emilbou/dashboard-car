@@ -1,0 +1,12 @@
+.App-Container {
+  height: 100svh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+
+  .App-Content {
+    flex: 1;
+    display: flex;
+  }
+}

@@ -2,14 +2,15 @@
 :root {
   --light: #ffffff;
   --dark: #212427;
-  --background: #f5f5f5
+  --background: #f5f5f5;
 }
 
 /* marges et paddings */
 :root {
+  --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
-    --spacing-lg: 24px;
+  --spacing-lg: 24px;
 }
 
 @font-face {
@@ -19,11 +20,10 @@
 
 /* typographie */
 :root {
-  --font-family: 'inter-tight', sans-serif;
+  --font-family: "inter-tight", sans-serif;
   --font-size-base: 16px;
   --font-size-lg: 20px;
 }
-
 
 /* bordures */
 :root {

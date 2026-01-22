@@ -1,0 +1,6 @@
+.SidePanel{
+    height: 100%;
+    background-color: var(--background);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+}

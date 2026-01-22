@@ -1,18 +1,20 @@
-import { component$ } from "@builder.io/qwik";
+import { component$, useStyles$ } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { Header$ } from "~/components/header/Header";
+import { SidePanel$ } from "~/components/SidePanel/SidePanel";
+import styles from "./index.css?inline";
 
 export default component$(() => {
+  useStyles$(styles);
+
   return (
-    <>
+    <main class="App-Container">
       <Header$ />
-      <h1>Hi 👋</h1>
-      <div>
-        Can't wait to see what you build with qwik!
-        <br />
-        Happy coding.
+      <div class="App-Content">
+
+      <SidePanel$ />
       </div>
-    </>
+    </main>
   );
 });
 
