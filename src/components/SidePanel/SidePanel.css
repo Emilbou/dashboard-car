@@ -1,17 +1,31 @@
 .SidePanel {
   height: 100%;
   background-color: var(--light);
-  border-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
   width: 250px;
 
   .SidePanel-Nav {
-padding: var(--spacing-md);
+    padding: var(--spacing-md);
 
     .SidePanel-Nav_List {
       display: flex;
       flex-direction: column;
       padding: 0;
       gap: var(--spacing-sm);
+      position: relative;
+
+      &::before {
+        content: "";
+        width: 4px;
+        height: calc((100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) / var(--numberOfItems));
+        top: calc((100% / var(--numberOfItems)) * var(--activeItem));
+        position: absolute;
+        background-color: var(--dark);
+        margin-left: calc(var(--spacing-md) * -1);
+        transition: top 0.3s ease;
+        border-top-right-radius: var(--border-radius);
+        border-bottom-right-radius: var(--border-radius);
+      }
 
       .SidePanel-Nav_List_Item {
         display: flex;
