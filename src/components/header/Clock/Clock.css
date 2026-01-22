@@ -4,10 +4,10 @@
   align-items: center;
 
   .Header-Clock_Clock {
-    width: 20px;
+    width: var(--font-size-base);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    border: var(--border-width-md) solid var(--dark);
+    border: 1.5px solid var(--dark);
     position: relative;
 
     .Header-Clock_HourHand {
@@ -18,7 +18,7 @@
       height: 35%;
       background-color: var(--dark);
       transform-origin: bottom center;
-      border-radius: 1px;
+      transition: transform 0.5s ease-in-out;
     }
     .Header-Clock_MinuteHand {
       position: absolute;
@@ -29,13 +29,12 @@
       background-color: var(--dark);
       transform-origin: bottom center;
       transition: transform 0.5s ease-in-out;
-      border-radius: 1px;
     }
   }
 
   .Header-Clock_Display {
     font-family: var(--font-family);
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-base);
     color: var(--dark);
   }
 }

@@ -12,12 +12,18 @@
     --spacing-lg: 24px;
 }
 
+@font-face {
+  font-family: inter-tight;
+  src: url(../../assets/InterTight-VariableFont_wght.ttf);
+}
+
 /* typographie */
 :root {
-  --font-family: 'Roboto', sans-serif;
+  --font-family: 'inter-tight', sans-serif;
   --font-size-base: 16px;
   --font-size-lg: 20px;
 }
+
 
 /* bordures */
 :root {

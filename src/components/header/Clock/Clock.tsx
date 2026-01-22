@@ -28,7 +28,7 @@ const Clock$ = component$(() => {
         ></div>
       </div>
       <div class="Header-Clock_Display">
-        {date.value.getHours()}:{date.value.getMinutes().toString().padStart(2, "0")}
+        {date.value.getHours() % 12 || 12}:{date.value.getMinutes().toString().padStart(2, "0")} {date.value.getHours() >= 12 ? 'PM' : 'AM'} ({Intl.DateTimeFormat().resolvedOptions().timeZone})
       </div>
     </div>
   );
