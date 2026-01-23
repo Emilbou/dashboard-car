@@ -18,7 +18,10 @@
         content: "";
         width: 4px;
         height: calc((100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) / var(--numberOfItems));
-        top: calc((100% / var(--numberOfItems)) * var(--activeItem));
+        top: calc(
+          ((100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) / var(--numberOfItems)) * var(--activeItem) + 
+          (var(--spacing-sm) * var(--activeItem))
+        );
         position: absolute;
         background-color: var(--dark);
         margin-left: calc(var(--spacing-md) * -1);
