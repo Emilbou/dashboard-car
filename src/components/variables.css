@@ -25,16 +25,26 @@
   --font-size-lg: 20px;
   --font-size-xl: 24px;
   --font-size-xxl: 32px;
-
-
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 }
 
 /* bordures */
 :root {
   --border-radius: 4px;
+  --border-radius-sm: 8px;
+  --border-radius-circle: 9999px;
   --border-width-sm: 1px;
   --border-width-md: 2px;
   --border-width-lg: 4px;
+}
+
+/* transitions */
+:root {
+  --transition-duration: 0.3s;
+  --transition-ease: ease-in-out;
+  --transition: all var(--transition-duration) var(--transition-ease);
 }
 
 * {

@@ -1,11 +1,13 @@
 .Header-Person_Container {
+  --avatar-size: 40px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: var(--border-radius-circle);
   overflow: hidden;
   border: var(--dark) var(--border-width-md) solid;
   aspect-ratio: 1 / 1;
-  width: 40px;
+  width: var(--avatar-size);
 }
 

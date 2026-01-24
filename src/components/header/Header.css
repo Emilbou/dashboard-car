@@ -20,10 +20,12 @@ header {
       gap: var(--spacing-sm);
 
       .Header_Logo_Image {
-        width: 35px;
-        height: 35px;
+        --logo-size: 35px;
+
+        width: var(--logo-size);
+        height: var(--logo-size);
         background-color: var(--dark);
-        border-radius: 8px;
+        border-radius: var(--border-radius-sm);
         position: relative;
         justify-content: center;
         align-items: center;
@@ -36,15 +38,15 @@ header {
         margin: auto;
         width: 70%;
         height: 70%;
-        border-top-left-radius: 999px;
-        border-bottom-right-radius: 999px;
+        border-top-left-radius: var(--border-radius-circle);
+        border-bottom-right-radius: var(--border-radius-circle);
         background-color: var(--light);
       }
 
       .Header_Logo_Text {
         font-family: var(--font-family);
         font-size: var(--font-size-lg);
-        font-weight: bold;
+        font-weight: var(--font-weight-bold);
         line-height: 0.9;
       }
     }

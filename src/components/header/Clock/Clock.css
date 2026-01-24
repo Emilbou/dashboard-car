@@ -6,7 +6,7 @@
   .Header-Clock_Clock {
     width: var(--font-size-base);
     aspect-ratio: 1 / 1;
-    border-radius: 50%;
+    border-radius: var(--border-radius-circle);
     border: 1.5px solid var(--dark);
     position: relative;
 
@@ -18,7 +18,7 @@
       height: 35%;
       background-color: var(--dark);
       transform-origin: bottom center;
-      transition: transform 0.5s ease-in-out;
+      transition: var(--transition);
     }
     .Header-Clock_MinuteHand {
       position: absolute;
@@ -28,7 +28,7 @@
       height: 40%;
       background-color: var(--dark);
       transform-origin: bottom center;
-      transition: transform 0.5s ease-in-out;
+      transition: var(--transition);
     }
   }
 

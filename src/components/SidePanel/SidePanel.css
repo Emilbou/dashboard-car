@@ -2,7 +2,12 @@
   height: 100%;
   background-color: var(--light);
   border-top-right-radius: var(--border-radius);
-  width: 250px;
+  width: calc(
+    var(--iconSize) * 1px + var(--spacing-md) * 2 + var(--spacing-sm) * 2 +
+      (var(--largestItemSize) + 2) * 1ch
+  );
+  transition: var(--transition);
+  overflow: hidden;
 
   .SidePanel-Nav {
     padding: var(--spacing-md);
@@ -17,15 +22,21 @@
       &::before {
         content: "";
         width: 4px;
-        height: calc((100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) / var(--numberOfItems));
+        height: calc(
+          (100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) /
+            var(--numberOfItems)
+        );
         top: calc(
-          ((100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) / var(--numberOfItems)) * var(--activeItem) + 
-          (var(--spacing-sm) * var(--activeItem))
+          (
+              (100% - (var(--spacing-sm) * (var(--numberOfItems) - 1))) /
+                var(--numberOfItems)
+            ) *
+            var(--activeItem) + (var(--spacing-sm) * var(--activeItem))
         );
         position: absolute;
         background-color: var(--dark);
         margin-left: calc(var(--spacing-md) * -1);
-        transition: top 0.3s ease;
+        transition: var(--transition);
         border-top-right-radius: var(--border-radius);
         border-bottom-right-radius: var(--border-radius);
       }
@@ -36,7 +47,7 @@
         gap: var(--spacing-md);
         font-size: var(--font-size-lg);
         cursor: pointer;
-        transition: all 0.3s ease;
+        transition: var(--transition);
         padding: var(--spacing-sm);
 
         &:hover {
@@ -47,9 +58,20 @@
         .SidePanel-Nav_List_Item-Text {
           font-family: var(--font-family);
           font-size: var(--font-size-lg);
-          font-weight: 500;
+          font-weight: var(--font-weight-medium);
         }
       }
+    }
+  }
+
+  &.closed {
+    width: calc(
+      var(--iconSize) * 1px + var(--spacing-md) * 2 + var(--spacing-sm) * 2
+    );
+    overflow: hidden;
+
+    .SidePanel-Nav_List_Item-Text {
+      display: none;
     }
   }
 }

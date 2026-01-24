@@ -28,32 +28,56 @@ const SidePanel$ = component$(() => {
     },
   ];
 
-  const activeItem = useSignal("Home");
-  const activeIndex = useSignal(0);
+  const sidePanelActiveItem = useSignal("Home");
+  const sidePanelActiveIndex = useSignal(0);
+  const sidePanelIsOpen = useSignal(false);
+  const sidePanelIconSize = useSignal(35);
+
+  const longestTitle = nav.map((item) => item.title.length).sort((a, b) => b - a)[0];
+  const sidePanelLargestItemLength = useSignal(longestTitle);
+
 
   return (
-    <div class="SidePanel">
-      <nav class="SidePanel-Nav">
-        <ul
-          class="SidePanel-Nav_List"
-          style={{ "--numberOfItems": nav.length, "--activeItem": activeIndex.value }}
-        >
-          {nav.map((item, index) => (
-            <li
-              key={index}
-              class={`SidePanel-Nav_List_Item ${activeItem.value === item.title ? "active" : ""}`}
-              onClick$={() => {
-                activeItem.value = item.title;
-                activeIndex.value = index;
-              }}
-            >
-              <Icon name={item.icon} alt={item.title} size={35} />
-              <span class="SidePanel-Nav_List_Item-Text">{item.title}</span>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <>
+      <div
+        style={{
+          "--iconSize": sidePanelIconSize.value,
+          "--largestItemSize": sidePanelLargestItemLength.value,
+        }}
+        class={`SidePanel ${sidePanelIsOpen.value ? "open" : "closed"}`}
+      >
+        <nav class="SidePanel-Nav">
+          <ul
+            class="SidePanel-Nav_List"
+            style={{
+              "--numberOfItems": nav.length,
+              "--activeItem": sidePanelActiveIndex.value,
+            }}
+          >
+            {nav.map((item, index) => (
+              <li
+                key={index}
+                class={`SidePanel-Nav_List_Item ${sidePanelActiveItem.value === item.title ? "active" : ""}`}
+                onClick$={() => {
+                  sidePanelActiveItem.value = item.title;
+                  sidePanelActiveIndex.value = index;
+                }}
+              >
+                <Icon name={item.icon} alt={item.title} size={sidePanelIconSize.value} />
+                <span
+                  class={`SidePanel-Nav_List_Item-Text ${sidePanelIsOpen.value ? "hidden" : ""}`}
+                >
+                  {item.title}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <button onClick$={() => (sidePanelIsOpen.value = !sidePanelIsOpen.value)}>
+            {sidePanelIsOpen.value ? "Fermer" : "Ouvrir"}
+          </button>
+        </nav>
+      </div>
+    </>
   );
 });
 
