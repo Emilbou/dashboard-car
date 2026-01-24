@@ -1,11 +1,10 @@
 import { component$, useContext, useStyles$ } from "@builder.io/qwik";
 import { CarsContext } from "~/context/CarsContext";
-import { CheckBox$ } from "./CheckBox/CheckBox";
 import { BodyType$ } from "./FilterComponents/BodyType/BodyType";
+import { Brand$ } from "./FilterComponents/Brand/Brand";
 import { FuelType$ } from "./FilterComponents/FuelType/FuelType";
 import { Transmission$ } from "./FilterComponents/Transmission/Transmission";
 import styles from "./FilterPanel.css?inline";
-import { Section$ } from "./Section/Section";
 
 const FilterPanel$ = component$(() => {
   useStyles$(styles);
@@ -14,17 +13,11 @@ const FilterPanel$ = component$(() => {
 
   return (
     <div class="FilterPanel">
-      <Section$ title="fjdsl">
-        <div>{carsStore.filteredCars[0]?.id}</div>
-        <CheckBox$ label="Test Checkbox" />
-
-
-      </Section$>
       <BodyType$ />
       <FuelType$ />
       <Transmission$ />
-      <Section$ title="fjdsl" />
-      <Section$ title="fjdsl" />
+      <Brand$ />
+
       <button
         onClick$={() => {
           carsStore.filteredCars = carsStore.allCars;
@@ -39,4 +32,3 @@ const FilterPanel$ = component$(() => {
 });
 
 export { FilterPanel$ };
-

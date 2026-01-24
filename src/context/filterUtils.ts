@@ -21,5 +21,11 @@ export const applyFilters = (carsStore: CarsStore) => {
     );
   }
 
+  if (carsStore.filters.brands.length > 0) {
+    filtered = filtered.filter((car) =>
+      carsStore.filters.brands.includes(car.brand)
+    );
+  }
+
   carsStore.filteredCars = filtered;
 };

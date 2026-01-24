@@ -22,6 +22,7 @@ export default component$(() => {
       bodyTypes: [],
       fuelTypes: [],
       transmissions: [],
+      brands: [],
     },
   });
   useContextProvider(CarsContext, carsStore);
