@@ -2,6 +2,7 @@ import { component$, useContext, useStyles$ } from "@builder.io/qwik";
 import { CarsContext } from "~/context/CarsContext";
 import { CheckBox$ } from "./CheckBox/CheckBox";
 import { BodyType$ } from "./FilterComponents/BodyType/BodyType";
+import { FuelType$ } from "./FilterComponents/FuelType/FuelType";
 import styles from "./FilterPanel.css?inline";
 import { Section$ } from "./Section/Section";
 
@@ -16,13 +17,15 @@ const FilterPanel$ = component$(() => {
         <div>{carsStore.filteredCars[0]?.id}</div>
         <CheckBox$ label="Test Checkbox" />
       </Section$>
-      <BodyType$></BodyType$>
+      <BodyType$ />
+      <FuelType$ />
       <Section$ title="fjdsl" />
       <Section$ title="fjdsl" />
       <button
         onClick$={() => {
           carsStore.filteredCars = carsStore.allCars;
           carsStore.filters.bodyTypes = [];
+          carsStore.filters.fuelTypes = [];
         }}
       >
         Réinitialiser les filtres

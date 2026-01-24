@@ -1,0 +1,7 @@
+.FuelType {
+  columns: 2;
+
+  & > .CheckBox {
+    margin-bottom: var(--spacing-sm);
+  }
+}

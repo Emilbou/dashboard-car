@@ -1,4 +1,10 @@
-import { component$, Slot, useContextProvider, useStore, useStyles$ } from "@builder.io/qwik";
+import {
+  component$,
+  Slot,
+  useContextProvider,
+  useStore,
+  useStyles$,
+} from "@builder.io/qwik";
 import { Header$ } from "~/components/Header/Header";
 import { SidePanel$ } from "~/components/SidePanel/SidePanel";
 import { CarsContext, type CarsStore } from "~/context/CarsContext";
@@ -14,6 +20,7 @@ export default component$(() => {
     filteredCars: data,
     filters: {
       bodyTypes: [],
+      fuelTypes: [],
     },
   });
   useContextProvider(CarsContext, carsStore);

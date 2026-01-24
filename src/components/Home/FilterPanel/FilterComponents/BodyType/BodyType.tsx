@@ -30,12 +30,21 @@ const BodyType$ = component$(() => {
                     );
                 }
 
-                carsStore.filteredCars =
-                  carsStore.filters.bodyTypes.length === 0
-                    ? carsStore.allCars
-                    : carsStore.allCars.filter((car) =>
-                        carsStore.filters.bodyTypes.includes(car.bodyType),
-                      );
+                let filtered = carsStore.allCars;
+                
+                if (carsStore.filters.bodyTypes.length > 0) {
+                  filtered = filtered.filter((car) =>
+                    carsStore.filters.bodyTypes.includes(car.bodyType),
+                  );
+                }
+                
+                if (carsStore.filters.fuelTypes.length > 0) {
+                  filtered = filtered.filter((car) =>
+                    carsStore.filters.fuelTypes.includes(car.fuelType),
+                  );
+                }
+                
+                carsStore.filteredCars = filtered;
               }}
             />
           ),
@@ -46,3 +55,4 @@ const BodyType$ = component$(() => {
 });
 
 export { BodyType$ };
+
