@@ -84,7 +84,7 @@
           background-color: var(--background);
         }
 
-        & div {
+        & .Icon-Container {
           transition: var(--transition);
           display: flex;
           justify-content: center;
@@ -92,7 +92,7 @@
         }
 
         &.open {
-          & div {
+          & .Icon-Container {
             transform: rotate(180deg);
           }
         }

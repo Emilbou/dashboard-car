@@ -21,7 +21,7 @@ interface IconProps {
 export const Icon = component$<IconProps>(
   ({ name, alt, class: className, size = 24 }) => {
     return (
-      <div>
+      <div class="Icon-Container">
         <img
           src={ICONS[name]}
           alt={alt || name}
