@@ -19,4 +19,12 @@ export interface Car {
   year: number;
 }
 
-export const CarsContext = createContextId<Car[]>("app.cars");
+export interface CarsStore {
+  allCars: Car[];
+  filteredCars: Car[];
+  filters: {
+    bodyTypes: string[];
+  };
+}
+
+export const CarsContext = createContextId<CarsStore>("app.cars");

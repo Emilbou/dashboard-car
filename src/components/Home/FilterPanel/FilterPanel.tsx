@@ -1,28 +1,31 @@
 import { component$, useContext, useStyles$ } from "@builder.io/qwik";
 import { CarsContext } from "~/context/CarsContext";
 import { CheckBox$ } from "./CheckBox/CheckBox";
+import { BodyType$ } from "./FilterComponents/BodyType/BodyType";
 import styles from "./FilterPanel.css?inline";
 import { Section$ } from "./Section/Section";
 
 const FilterPanel$ = component$(() => {
   useStyles$(styles);
 
-  const cars = useContext(CarsContext);
+  const carsStore = useContext(CarsContext);
 
   return (
     <div class="FilterPanel">
-        <Section$ title="fjdsl">
-          <div>{cars[0].id}</div>
-          <CheckBox$ label="Test Checkbox"/>
-        </Section$>
-        <Section$ title="fjdsl"/>
-        <Section$ title="fjdsl"/>
+      <Section$ title="fjdsl">
+        <div>{carsStore.filteredCars[0]?.id}</div>
+        <CheckBox$ label="Test Checkbox" />
+      </Section$>
+      <BodyType$></BodyType$>
+      <Section$ title="fjdsl" />
+      <Section$ title="fjdsl" />
       <button
         onClick$={() => {
-          cars[0].id = "new-id-for-test";
+          carsStore.filteredCars = carsStore.allCars;
+          carsStore.filters.bodyTypes = [];
         }}
       >
-        change id for test
+        Réinitialiser les filtres
       </button>
     </div>
   );

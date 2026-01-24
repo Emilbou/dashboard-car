@@ -4,12 +4,12 @@ import { FilterPanel$ } from "~/components/Home/FilterPanel/FilterPanel";
 import { CarsContext } from "~/context/CarsContext";
 
 export default component$(() => {
-  const cars = useContext(CarsContext);
+  const carsStore = useContext(CarsContext);
 
   return (
     <>
       <FilterPanel$ />
-      <pre>{JSON.stringify(cars[0].id, null, 2)}</pre>
+      <pre>{JSON.stringify(carsStore.filteredCars, null, 2)}</pre>
     </>
   );
 });
