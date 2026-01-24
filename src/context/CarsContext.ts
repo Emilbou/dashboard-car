@@ -25,6 +25,7 @@ export interface CarsStore {
   filters: {
     bodyTypes: string[];
     fuelTypes: string[];
+    transmissions: string[];
   };
 }
 

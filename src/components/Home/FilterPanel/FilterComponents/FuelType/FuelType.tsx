@@ -1,5 +1,6 @@
 import { component$, useContext, useStyles$ } from "@builder.io/qwik";
 import { CarsContext } from "../../../../../context/CarsContext";
+import { applyFilters } from "../../../../../context/filterUtils";
 import { CheckBox$ } from "../../CheckBox/CheckBox";
 import { Section$ } from "../../Section/Section";
 
@@ -29,22 +30,8 @@ const FuelType$ = component$(() => {
                       (type) => type !== fuelType,
                     );
                 }
-
-                let filtered = carsStore.allCars;
                 
-                if (carsStore.filters.bodyTypes.length > 0) {
-                  filtered = filtered.filter((car) =>
-                    carsStore.filters.bodyTypes.includes(car.bodyType),
-                  );
-                }
-                
-                if (carsStore.filters.fuelTypes.length > 0) {
-                  filtered = filtered.filter((car) =>
-                    carsStore.filters.fuelTypes.includes(car.fuelType),
-                  );
-                }
-                
-                carsStore.filteredCars = filtered;
+                applyFilters(carsStore);
               }}
             />
           ),

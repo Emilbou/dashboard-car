@@ -21,6 +21,7 @@ export default component$(() => {
     filters: {
       bodyTypes: [],
       fuelTypes: [],
+      transmissions: [],
     },
   });
   useContextProvider(CarsContext, carsStore);
