@@ -72,9 +72,11 @@ const SidePanel$ = component$(() => {
               </li>
             ))}
           </ul>
-          <button onClick$={() => (sidePanelIsOpen.value = !sidePanelIsOpen.value)}>
-            {sidePanelIsOpen.value ? "Fermer" : "Ouvrir"}
-          </button>
+          <div class="SidePanel-Nav_ToggleContainer">
+              <button class={`SidePanel-Nav_ToggleButton ${sidePanelIsOpen.value ? "open" : "closed"}`} onClick$={() => (sidePanelIsOpen.value = !sidePanelIsOpen.value)}>
+                <Icon name="arrow" alt="Toggle Side Panel" size={sidePanelIconSize.value} />
+              </button>
+          </div>
         </nav>
       </div>
     </>

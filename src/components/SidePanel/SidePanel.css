@@ -11,6 +11,10 @@
 
   .SidePanel-Nav {
     padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100% - var(--spacing-md) * 2);
 
     .SidePanel-Nav_List {
       display: flex;
@@ -59,6 +63,38 @@
           font-family: var(--font-family);
           font-size: var(--font-size-lg);
           font-weight: var(--font-weight-medium);
+        }
+      }
+    }
+    .SidePanel-Nav_ToggleContainer {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: var(--spacing-lg);
+
+      .SidePanel-Nav_ToggleButton {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: var(--spacing-sm);
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+        width: fit-content;
+
+        &:hover {
+          background-color: var(--background);
+        }
+
+        & div {
+          transition: var(--transition);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        &.open {
+          & div {
+            transform: rotate(180deg);
+          }
         }
       }
     }
