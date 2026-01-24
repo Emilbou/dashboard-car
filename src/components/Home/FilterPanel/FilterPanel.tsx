@@ -1,6 +1,7 @@
 import { component$, useContext, useStyles$ } from "@builder.io/qwik";
 import { CarsContext } from "~/context/CarsContext";
 import styles from "./FilterPanel.css?inline";
+import { Section$ } from "./Section/Section";
 
 const FilterPanel$ = component$(() => {
   useStyles$(styles);
@@ -9,6 +10,11 @@ const FilterPanel$ = component$(() => {
 
   return (
     <div class="FilterPanel">
+        <Section$ title="fjdsl">
+          <div>{cars[0].id}</div>
+        </Section$>
+        <Section$ title="fjdsl"/>
+        <Section$ title="fjdsl"/>
       <button
         onClick$={() => {
           cars[0].id = "new-id-for-test";
@@ -21,3 +27,4 @@ const FilterPanel$ = component$(() => {
 });
 
 export { FilterPanel$ };
+

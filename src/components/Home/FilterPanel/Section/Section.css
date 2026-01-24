@@ -1,0 +1,26 @@
+.Section {
+  padding: var(--spacing-sm);
+
+  .Section-Summary {
+    text-transform: uppercase;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--customText);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .Section-Summary_Icon {
+      transition: var(--transition);
+    }
+  }
+
+  .Section-Content {
+    margin-top: var(--spacing-md);
+  }
+
+  &[open] .Section-Summary_Icon {
+    transform: rotate(90deg);
+  }
+}
