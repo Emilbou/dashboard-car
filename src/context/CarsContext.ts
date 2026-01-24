@@ -1,0 +1,22 @@
+import { createContextId } from "@builder.io/qwik";
+
+export interface Car {
+  id: string;
+  name: string;
+  description: string;
+  rating: number;
+  reviewCount: number;
+  pricePerHour: number;
+  distanceInMeters: number;
+  durationInMinutes: number;
+  isFavorite: boolean;
+  bodyType: string;
+  transmission: string;
+  fuelType: string;
+  isAvailableNow: boolean;
+  brand: string;
+  model: string;
+  year: number;
+}
+
+export const CarsContext = createContextId<Car[]>("app.cars");

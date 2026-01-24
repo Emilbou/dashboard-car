@@ -1,20 +1,16 @@
-import { component$, useStyles$ } from "@builder.io/qwik";
+import { component$, useContext } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
-import { Header$ } from "~/components/header/Header";
-import { SidePanel$ } from "~/components/SidePanel/SidePanel";
-import styles from "./index.css?inline";
+import { FilterPanel$ } from "~/components/Home/FilterPanel/FilterPanel";
+import { CarsContext } from "~/context/CarsContext";
 
 export default component$(() => {
-  useStyles$(styles);
+  const cars = useContext(CarsContext);
 
   return (
-    <main class="App-Container">
-      <Header$ />
-      <div class="App-Content">
-
-      <SidePanel$ />
-      </div>
-    </main>
+    <>
+      <FilterPanel$ />
+      <pre>{JSON.stringify(cars[0].id, null, 2)}</pre>
+    </>
   );
 });
 
