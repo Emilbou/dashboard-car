@@ -27,5 +27,13 @@ export const applyFilters = (carsStore: CarsStore) => {
     );
   }
 
+  if (carsStore.filters.priceRange.length > 0) {
+    const minPrice = Math.min(...carsStore.filters.priceRange);
+    const maxPrice = Math.max(...carsStore.filters.priceRange);
+    filtered = filtered.filter(
+      (car) => car.pricePerHour >= minPrice && car.pricePerHour <= maxPrice
+    );
+  }
+
   carsStore.filteredCars = filtered;
 };

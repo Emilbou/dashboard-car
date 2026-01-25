@@ -27,6 +27,7 @@ export interface CarsStore {
     fuelTypes: string[];
     transmissions: string[];
     brands: string[];
+    priceRange: number[];
   };
 }
 

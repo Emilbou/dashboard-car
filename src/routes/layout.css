@@ -10,4 +10,5 @@
   flex: 1;
   display: flex;
   gap: var(--spacing-xs);
+  overflow: hidden;
 }

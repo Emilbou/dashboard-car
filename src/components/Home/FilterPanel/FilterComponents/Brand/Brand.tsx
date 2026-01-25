@@ -34,3 +34,4 @@ const Brand$ = component$(() => {
 });
 
 export { Brand$ };
+

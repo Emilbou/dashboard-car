@@ -1,8 +1,10 @@
 .Pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding: 0;
+  border: none;
+
   .Pills-radio {
     display: inline-block;
 
