@@ -14,46 +14,91 @@ const PriceRange$ = component$(() => {
 
   const carsStore = useContext(CarsContext);
 
-  const priceRange = Array.from(
-    new Set(
-      carsStore.allCars.map((car) => car.pricePerHour).sort((a, b) => a - b),
-    ),
-  );
+  const prices = carsStore.allCars.map((car) => car.pricePerHour);
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
 
-  const firstInput = useSignal<number>(priceRange[0]);
-  const secondInput = useSignal<number>(priceRange[priceRange.length - 1]);
+  const bucketSize = 7;
+  const bucketFrequency: Record<number, number> = {};
+
+  carsStore.allCars.forEach((car) => {
+    const bucket = Math.floor(car.pricePerHour / bucketSize) * bucketSize;
+    bucketFrequency[bucket] = (bucketFrequency[bucket] || 0) + 1;
+  });
+
+  const minBucket = Math.floor(min / bucketSize) * bucketSize;
+  const maxBucket = Math.floor(max / bucketSize) * bucketSize;
+  const buckets: number[] = [];
+  for (let b = minBucket; b <= maxBucket; b += bucketSize) {
+    buckets.push(b);
+  }
+
+  const maxFrequency = Math.max(...Object.values(bucketFrequency));
+
+  const minValue = useSignal<number>(min);
+  const maxValue = useSignal<number>(max);
 
   return (
     <Section$ title="Price Range">
-      <input
-        type="range"
-        value={priceRange[0]}
-        min={priceRange[0]}
-        max={priceRange[priceRange.length - 1]}
-        step={0.01}
-        onInput$={(event) => {
-          const input = event.target as HTMLInputElement;
-          firstInput.value = parseFloat(input.value);
-          carsStore.filters.priceRange = [firstInput.value, secondInput.value];
-          applyFilters(carsStore);
+      <div
+        class="PriceRange"
+        style={{
+          "--min-value": minValue.value,
+          "--max-value": maxValue.value,
+          "--min": min,
+          "--max": max,
+          "--max-frequency": maxFrequency,
         }}
-      />
-      <span>{firstInput.value}</span>
-
-      <input
-        type="range"
-        value={priceRange[priceRange.length - 1]}
-        min={priceRange[0]}
-        max={priceRange[priceRange.length - 1]}
-        step={0.01}
-        onInput$={(event) => {
-          const input = event.target as HTMLInputElement;
-          secondInput.value = parseFloat(input.value);
-          carsStore.filters.priceRange = [firstInput.value, secondInput.value];
-          applyFilters(carsStore);
-        }}
-      />
-      <span>{secondInput.value}</span>
+      >
+        <div class="PriceRange-track">
+          {buckets.map((bucket) => {
+            const frequency = bucketFrequency[bucket] || 0;
+            const bucketEnd = bucket + bucketSize;
+            const isInRange = bucketEnd > minValue.value && bucket < maxValue.value;
+            return (
+              <div
+                key={bucket}
+                class={`PriceRange-tick ${isInRange ? "in-range" : ""}`}
+                style={{ "--frequency": frequency }}
+              />
+            );
+          })}
+        </div>
+        <section class="PriceRange-sliders">
+          <input
+            type="range"
+            value={minValue.value}
+            min={min}
+            max={max}
+            step={0.01}
+            onInput$={(event) => {
+              const input = event.target as HTMLInputElement;
+              const value = parseFloat(input.value);
+              minValue.value = value;
+              carsStore.filters.priceRange = [minValue.value, maxValue.value];
+              applyFilters(carsStore);
+            }}
+          />
+          <input
+            type="range"
+            value={maxValue.value}
+            min={min}
+            max={max}
+            step={0.01}
+            onInput$={(event) => {
+              const input = event.target as HTMLInputElement;
+              const value = parseFloat(input.value);
+              maxValue.value = value;
+              carsStore.filters.priceRange = [minValue.value, maxValue.value];
+              applyFilters(carsStore);
+            }}
+          />
+        </section>
+      </div>
+      <div class="PriceRange-values">
+        <span>{minValue.value.toFixed(2)}€</span>
+        <span>{maxValue.value.toFixed(2)}€</span>
+      </div>
     </Section$>
   );
 });
