@@ -6,6 +6,11 @@
   width: 100%;
   min-width: 250px;
   max-width: 20%;
+  overflow-y: scroll;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--dark) transparent;
 
   & > *:not(:last-child)::after {
     content: "";
@@ -17,4 +22,33 @@
     background-color: var(--background);
     border-radius: var(--border-radius-circle);
   }
+}
+
+/* Chrome, Edge, Safari */
+.FilterPanel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.FilterPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.FilterPanel::-webkit-scrollbar-thumb {
+  background: var(--dark);
+  border-radius: 3px;
+}
+
+.FilterPanel::-webkit-scrollbar-thumb:hover {
+  background: var(--dark);
+  opacity: 0.8;
+}
+
+.FilterPanel::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.FilterPanel::-webkit-scrollbar-corner {
+  display: none;
 }
