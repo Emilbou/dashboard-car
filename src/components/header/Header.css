@@ -1,10 +1,54 @@
 @import url(../variables.css);
 
 header {
-  background-color: var(--background);
+  background-color: var(--light);
   color: var(--dark);
-  padding: 1rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: var(--spacing-xs);
+
+  .Header_Container-Left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+
+    .Header_Logo-Container {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+
+      .Header_Logo_Image {
+        --logo-size: 35px;
+
+        width: var(--logo-size);
+        height: var(--logo-size);
+        background-color: var(--dark);
+        border-radius: var(--border-radius-sm);
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+      }
+
+      .Header_Logo_Image::after {
+        content: "";
+        position: absolute;
+        margin: auto;
+        width: 70%;
+        height: 70%;
+        border-top-left-radius: var(--border-radius-circle);
+        border-bottom-right-radius: var(--border-radius-circle);
+        background-color: var(--light);
+      }
+
+      .Header_Logo_Text {
+        font-family: var(--font-family);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        line-height: 0.9;
+      }
+    }
+  }
 }

@@ -1,0 +1,96 @@
+.PriceRange {
+  --thumbSize: 20px;
+  --thumbBorder: 2px solid var(--dark);
+  --min-percent: calc(
+    (var(--min-value) - var(--min)) / (var(--max) - var(--min)) * 100%
+  );
+  --max-percent: calc(
+    (var(--max-value) - var(--min)) / (var(--max) - var(--min)) * 100%
+  );
+
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  .PriceRange-track {
+    display: flex;
+    height: 60px;
+    gap: var(--spacing-xs);
+    width: 100%;
+    align-items: flex-end;
+
+    .PriceRange-tick {
+      flex: 1;
+      height: calc(var(--frequency, 0) / var(--max-frequency, 1) * 100%);
+      min-height: 4px;
+      background-color: var(--background);
+      border-radius: 4px 4px 0 0;
+      transition: background-color 0.15s ease;
+
+      &.in-range {
+        background-color: var(--dark);
+      }
+    }
+  }
+
+  .PriceRange-sliders {
+    position: relative;
+    height: 40px;
+
+    & > input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      width: 100%;
+      height: 8px;
+      border-radius: var(--border-radius-sm);
+      background: transparent;
+      outline: none;
+      pointer-events: none;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    & > input[type="range"]:first-of-type {
+      background: linear-gradient(
+        to right,
+        var(--background) var(--min-percent, 0%),
+        var(--dark) var(--min-percent, 0%),
+        var(--dark) var(--max-percent, 100%),
+        var(--background) var(--max-percent, 100%)
+      );
+    }
+
+    & > input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: var(--thumbSize);
+      height: var(--thumbSize);
+      border-radius: var(--border-radius-circle);
+      background: var(--light);
+      cursor: pointer;
+      pointer-events: auto;
+      border: var(--thumbBorder);
+    }
+
+    & > input[type="range"]::-moz-range-thumb {
+      width: var(--thumbSize);
+      height: var(--thumbSize);
+      border-radius: var(--border-radius-circle);
+      background: var(--light);
+      cursor: pointer;
+      pointer-events: auto;
+      border: var(--thumbBorder);
+    }
+
+    & > input[type="range"]:last-of-type::-webkit-slider-runnable-track {
+      background: transparent;
+    }
+
+    & > input[type="range"]:last-of-type::-moz-range-track {
+      background: transparent;
+    }
+  }
+}
